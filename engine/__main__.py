@@ -26,9 +26,9 @@ def doctor():
         except Exception as e:
             report(name, False, e)
     try:
-        import moderngl
+        from .gl import create_standalone_context
 
-        ctx = moderngl.create_standalone_context(require=330)
+        ctx = create_standalone_context(require=330)
         report("OpenGL >= 3.3", True, ctx.info["GL_VERSION"] + " | " + ctx.info["GL_RENDERER"])
         ctx.release()
     except Exception as e:
